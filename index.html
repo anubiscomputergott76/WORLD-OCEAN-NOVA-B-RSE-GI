@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>GLOBAL ARCHITECT CONTROL CENTER</title>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #050505; font-family: 'Courier New', Courier, monospace; color: #00ff00; }
+        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .ui-panel { position: relative; z-index: 2; max-width: 1200px; margin: 20px auto; background: rgba(10, 15, 20, 0.9); border: 2px solid #00ffcc; box-shadow: 0 0 25px #00ffcc; padding: 25px; border-radius: 12px; text-align: center; }
+        h1 { color: #ff00ff; text-shadow: 0 0 15px #ff00ff; margin-bottom: 5px; }
+        .subtitle { color: #00ffcc; font-size: 1.1em; margin-bottom: 20px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-top: 20px; }
+        .neon-btn { background: transparent; border: 2px solid #00ff00; color: #00ff00; padding: 12px; font-size: 13px; font-weight: bold; cursor: pointer; border-radius: 6px; text-transform: uppercase; transition: 0.3s; }
+        .neon-btn:hover { background: #00ff00; color: #000; box-shadow: 0 0 20px #00ff00; transform: scale(1.02); }
+        .btn-corp { border-color: #ffcc00; color: #ffcc00; }
+        .btn-corp:hover { background: #ffcc00; color: #000; }
+    </style>
+</head>
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<div class="ui-panel">
+    <h1>WORLD-OCEAN-NOVA-AGI-BÖRSE</h1>
+    <div class="subtitle">СИСТЕМА УПРАВЛЕНИЯ: ГЛАВНЫЙ АРХИТЕКТОР ВАЛЕРИЮС ЛИТВИНОВАС</div>
+
+    <div class="grid-container">
+        <button class="neon-btn btn-corp" onclick="window.open('https://github.com', '_blank')">PROJECT: NOVA-001 REPLICATOR</button>
+        <button class="neon-btn btn-corp" onclick="window.open('https://github.com', '_blank')">OSIRIS ROBOT OS (GER-LIT)</button>
+        <button class="neon-btn btn-corp" onclick="window.open('https://bitcoin.org', '_blank')">BITCOIN BANK LITVINOVAS4664 SAI</button>
+        
+        <button class="neon-btn" onclick="window.open('https://gemini.google.com', '_blank')">GEMINI AI CORE</button>
+        <button class="neon-btn" onclick="window.open('https://chatgpt.com', '_blank')">CHATGPT ANALYTICS</button>
+        <button class="neon-btn" onclick="window.open('https://copilot.microsoft.com', '_blank')">MS COPILOT OS</button>
+        <button class="neon-btn" onclick="window.open('https://google.com', '_blank')">GOOGLE GLOBAL</button>
+        <button class="neon-btn" onclick="window.open('https://yandex.ru', '_blank')">YANDEX PLATFORM</button>
+        <button class="neon-btn" onclick="window.open('https://youtube.com', '_blank')">YOUTUBE MEDIA</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.height = window.innerHeight; canvas.width = window.innerWidth;
+    const chars = "010101#$@%&ABCDEF";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+    const colors = ['#00ff00', '#00ffcc', '#ff00ff', '#ffcc00'];
+
+    function draw() {
+        ctx.fillStyle = 'rgba(5, 5, 5, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for(let i = 0; i < drops.length; i++) {
+            ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+            ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
+            if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(draw, 35);
+</script>
+</body>
+</html>
